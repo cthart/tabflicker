@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div id="summary">Loading…</div>
+    <nav>
+      <button class="tab-btn active" data-view="sites">By site</button>
+      <button class="tab-btn" data-view="dupes">Duplicates <span id="dupe-badge"></span></button>
+    </nav>
+  </header>
+
+  <section id="view-sites" class="view">
+    <div class="toolbar">
+      <input id="filter" type="search" placeholder="Filter sites…" autofocus>
+      <button id="select-shown" class="link">Select shown</button>
+      <button id="clear-selection" class="link">Clear</button>
+    </div>
+    <ul id="site-list" class="list"></ul>
+    <footer>
+      <div id="status-sites" class="status" role="status"></div>
+      <button id="save-close" class="primary" disabled>Save &amp; close</button>
+    </footer>
+  </section>
+
+  <section id="view-dupes" class="view" hidden>
+    <div class="toolbar">
+      <label><input id="ignore-hash" type="checkbox" checked> Ignore the #part of URLs</label>
+    </div>
+    <ul id="dupe-list" class="list"></ul>
+    <footer>
+      <div id="status-dupes" class="status" role="status"></div>
+      <button id="close-dupes" class="primary" disabled>Close duplicates</button>
+    </footer>
+  </section>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

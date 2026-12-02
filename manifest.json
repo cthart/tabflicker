@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Flicker",
+  "version": "0.1.0",
+  "description": "Close tabs in bulk by site, saving their URLs to a Markdown file first, and close duplicate tabs.",
+  "permissions": ["tabs", "downloads"],
+  "background": {
+    "scripts": ["common.js", "background.js"]
+  },
+  "action": {
+    "default_title": "Tab Flicker",
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tabflicker@cthart.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}
