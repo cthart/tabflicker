@@ -29,6 +29,9 @@ extension stays private ("unlisted"):
 
 1. Make an account at <https://addons.mozilla.org/developers/>.
 2. Run `make`. It builds `dist/tabflicker-<version>.zip` (and rebuilds it whenever a file changes).
+   If AMO asks for source code, `make source` builds `dist/tabflicker-<version>-source.zip`:
+   the same files plus this README, the Makefile and the LICENSE. The extension has no build
+   step: the zip holds the source files unchanged.
 3. **Submit a New Add-on** → "On your own" (unlisted) → upload the zip.
 4. Download the signed `.xpi` it gives back and open it in Firefox.
 
