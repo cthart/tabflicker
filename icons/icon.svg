@@ -1,9 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- stacked tabs -->
-  <rect x="3" y="5" width="18" height="13" rx="2" fill="#8f8f9d"/>
-  <rect x="6" y="9" width="18" height="13" rx="2" fill="#5b8def"/>
-  <!-- broom -->
-  <path d="M27 4 L19 18" stroke="#b36b00" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M15.5 16.5 L22.5 20.5 L19 28 L10 23 Z" fill="#f0a020"/>
-  <path d="M13 24 L17 18 M15.5 25.5 L19 19.5" stroke="#b36b00" stroke-width="1"/>
+  <!-- Tab Flicker: a pile of tabs with the top one flicked off it, like a card
+       flicked off a deck. Blue pile, red tab being closed, grey motion line: all readable on light and dark toolbars;
+       gaps between shapes are cut with a mask so it works on any theme. -->
+  <defs>
+    <!-- a browser tab: rounded top corners, flat bottom -->
+    <path id="tab" d="M0 8 V2.4 Q0 0 2.4 0 H12.6 Q15 0 15 2.4 V8 Z"/>
+    <mask id="gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+      <rect width="32" height="32" fill="#fff"/>
+      <!-- cut a gap around the front tab of the pile -->
+      <use href="#tab" transform="translate(1.5 22.5)" fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <g fill="#1f8fff">
+    <!-- the pile: back tab (behind), front tab -->
+    <g mask="url(#gaps)"><use href="#tab" transform="translate(5.5 17.5)"/></g>
+    <use href="#tab" transform="translate(1.5 22.5)"/>
+    <!-- the tab being flicked away, tumbling as it goes -->
+    <use href="#tab" transform="translate(15 5.5) rotate(22 7.5 4)" fill="#ff4f5e"/>
+  </g>
+
+  <!-- swoosh tracing its path up off the pile -->
+  <path d="M5 13.5 Q6.5 4.5 15 2.8" fill="none" stroke="#8f8f9d" stroke-width="2.2" stroke-linecap="round"/>
 </svg>
