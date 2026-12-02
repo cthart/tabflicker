@@ -28,11 +28,17 @@ Release Firefox only installs signed extensions. Signing is free and the
 extension stays private ("unlisted"):
 
 1. Make an account at <https://addons.mozilla.org/developers/>.
-2. Zip the extension files: `zip -r tabflicker.zip manifest.json *.js *.html *.css icons`
+2. Run `make`. It builds `dist/tabflicker-<version>.zip` (and rebuilds it whenever a file changes).
 3. **Submit a New Add-on** → "On your own" (unlisted) → upload the zip.
 4. Download the signed `.xpi` it gives back and open it in Firefox.
 
-Bump `version` in `manifest.json` before uploading a new version.
+### New versions
+
+1. Bump `version` in `manifest.json` (AMO rejects a version number it has already seen).
+2. Run `make`.
+3. On AMO open **My Add-ons** → Tab Flicker → **Upload New Version**, upload the new zip, and
+   download the signed `.xpi`.
+4. Open the `.xpi` in Firefox. It upgrades the installed copy in place (same extension ID), keeping its settings.
 
 (Or, with Node: `npx web-ext sign --channel=unlisted --api-key=… --api-secret=…`.)
 
