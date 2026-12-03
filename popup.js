@@ -86,10 +86,12 @@ function renderSites() {
       list.append(el("li", {},
         el("ul", { class: "subtabs" },
           ...group.map((t) => el("li", {},
-            el("a", {
-              href: "#",
+            // A button, not a link: middle-click would open the popup page in a tab.
+            el("button", {
+              type: "button",
               title: t.url,
-              onclick: (e) => { e.preventDefault(); focusTab(t); },
+              onclick: () => focusTab(t),
+              oncontextmenu: (e) => e.preventDefault(),
             }, t.title || t.url))))));
     }
   }
@@ -219,6 +221,64 @@ function disarm(btn) {
   btn.classList.remove("armed");
   btn.textContent = btn.dataset.label;
 }
+
+// ---- Resizable list height ----
+
+// Firefox grows the popup to fit its content, up to 600px tall.
+const POPUP_MAX = 600;
+const LIST_MIN = 120;
+const LIST_DEFAULT = 380;
+
+// The list's maximum height, as the user last set it. A list with fewer
+// rows is shorter than this.
+let listHeight = Number(localStorage.getItem("listHeight")) || LIST_DEFAULT;
+
+function setListHeight(px) {
+  listHeight = Math.round(px);
+  document.documentElement.style.setProperty("--list-height", `${listHeight}px`);
+}
+
+function initGrips() {
+  setListHeight(listHeight);
+
+  for (const grip of document.querySelectorAll(".grip")) {
+    const list = grip.previousElementSibling;
+    // The tallest the list can be without pushing the popup past its limit.
+    const maxHeight = () =>
+      Math.max(LIST_MIN, POPUP_MAX - (document.documentElement.scrollHeight - list.offsetHeight));
+    const resize = (px) => {
+      setListHeight(Math.min(Math.max(px, LIST_MIN), maxHeight()));
+    };
+    const save = () => localStorage.setItem("listHeight", String(listHeight));
+
+    let startY = 0, startH = 0;
+    const onMove = (e) => resize(startH + e.clientY - startY);
+    grip.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      startY = e.clientY;
+      startH = listHeight;
+      grip.setPointerCapture(e.pointerId);
+      grip.addEventListener("pointermove", onMove);
+    });
+    grip.addEventListener("lostpointercapture", () => {
+      grip.removeEventListener("pointermove", onMove);
+      save();
+    });
+    grip.addEventListener("dblclick", () => {
+      localStorage.removeItem("listHeight");
+      setListHeight(LIST_DEFAULT);
+    });
+    grip.addEventListener("keydown", (e) => {
+      const step = { ArrowUp: -40, ArrowDown: 40 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      resize(listHeight + step);
+      save();
+    });
+  }
+}
+
+initGrips();
 
 for (const btn of document.querySelectorAll(".tab-btn")) {
   btn.addEventListener("click", () => {

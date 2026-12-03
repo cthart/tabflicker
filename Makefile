@@ -26,10 +26,10 @@ $(ZIP): $(DEPS)
 # Source package for AMO reviewers: the same files plus build instructions.
 source: $(SRCZIP)
 
-$(SRCZIP): $(DEPS) README.md LICENSE
+$(SRCZIP): $(DEPS) README.md LICENSE $(wildcard docs/*)
 	@mkdir -p dist
 	@rm -f $@
-	python3 -m zipfile -c $@ $(CONTENTS) README.md LICENSE Makefile
+	python3 -m zipfile -c $@ $(CONTENTS) README.md LICENSE Makefile docs
 	@echo "Built $@"
 
 clean:
